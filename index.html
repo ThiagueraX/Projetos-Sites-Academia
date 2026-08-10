@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULSE — Academia Premium & High-Performance</title>
+  <style>
+    /* ============================================================
+       1. VARIÁVEIS E RESET
+       ============================================================ */
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: #121216;
+      --bg-card-hover: #181820;
+      --text-main: #f4f4f6;
+      --text-muted: #a0a0ab;
+      --accent-color: #e53e3e;
+      --accent-gold: #ffaa00;
+      --accent-glow: rgba(229, 62, 62, 0.25);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+
+      --ease-out-custom: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+      --transition-standard: 0.4s var(--ease-out-custom);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       2. REGRAS DE ANIMAÇÃO BASE
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease-out-custom), transform 0.6s var(--ease-out-custom);
+      will-change: opacity, transform;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .reveal,
+      .reveal.active,
+      .hero-el {
+        transition: opacity 0.2s linear !important;
+        transform: none !important;
+      }
+    }
+
+    /* ============================================================
+       3. HEADER
+       ============================================================ */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: background-color 0.4s var(--ease-smooth), padding 0.4s var(--ease-smooth), backdrop-filter 0.4s var(--ease-smooth), border-bottom 0.4s var(--ease-smooth);
+      transform: translateY(-100%);
+      animation: slideDownHeader 0.6s var(--ease-out-custom) forwards 0.1s;
+    }
+
+    header.scrolled {
+      padding: 14px 8%;
+      background-color: rgba(10, 10, 12, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @keyframes slideDownHeader {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent-color);
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color var(--transition-standard);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--accent-color);
+      transition: width 0.3s var(--ease-out-custom);
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ============================================================
+       4. BOTÕES & FORMULÁRIOS
+       ============================================================ */
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 28px;
+      background-color: var(--accent-color);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: transform 0.25s var(--ease-out-custom), background-color 0.25s var(--ease-out-custom), box-shadow 0.25s var(--ease-out-custom);
+      will-change: transform;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* ============================================================
+       5. HERO SECTION
+       ============================================================ */
+    .hero {
+      height: 100vh;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 0 8%;
+      position: relative;
+      background: linear-gradient(to right, rgba(10, 10, 12, 0.95) 35%, rgba(10, 10, 12, 0.4)),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-el {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroFadeIn 0.6s var(--ease-out-custom) forwards;
+    }
+
+    .hero-subtitle {
+      color: var(--accent-color);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      animation-delay: 0.2s;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      font-weight: 900;
+      margin-bottom: 20px;
+      animation-delay: 0.35s;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+      animation-delay: 0.5s;
+    }
+
+    .hero-cta {
+      animation-delay: 0.65s;
+      width: max-content;
+    }
+
+    @keyframes heroFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================================
+       6. SEÇÕES & GRIDS
+       ============================================================ */
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-header {
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    /* ============================================================
+       7. CARDS DE MODALIDADES
+       ============================================================ */
+    .card {
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
+      will-change: transform;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(229, 62, 62, 0.4);
+    }
+
+    .card-img-wrapper {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out-custom);
+      will-change: transform;
+    }
+
+    .card:hover .card-img-wrapper img {
+      transform: scale(1.03);
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .card-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ============================================================
+       8. GALERIA DE FOTOS (8 FOTOS DIVERSIFICADAS - GRID 4x2)
+       ============================================================ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      height: 220px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out-custom);
+      will-change: transform;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 10, 12, 0.85) 0%, transparent 60%);
+      opacity: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      transition: opacity 0.4s var(--ease-smooth);
+    }
+
+    .gallery-overlay span {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transform: translateY(10px);
+      transition: transform 0.4s var(--ease-out-custom);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item:hover .gallery-overlay span {
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       9. PLANOS
+       ============================================================ */
+    .plan-card {
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      padding: 36px 28px;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(229, 62, 62, 0.4);
+    }
+
+    .plan-card.featured {
+      border-color: var(--accent-color);
+      background-color: var(--bg-card-hover);
+      box-shadow: 0 0 30px rgba(229, 62, 62, 0.12);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      right: 24px;
+      background-color: var(--accent-color);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .plan-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .plan-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      min-height: 40px;
+    }
+
+    .plan-price {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 24px;
+      color: var(--text-main);
+    }
+
+    .plan-price span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .plan-features li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    /* ============================================================
+       10. AGENDAMENTO & FORMULÁRIO DIRECT WHATSAPP
+       ============================================================ */
+    .contact-section {
+      background-color: #0f0f13;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .booking-box {
+      background-color: var(--bg-card);
+      padding: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--accent-color);
+    }
+
+    /* ============================================================
+       11. FOOTER (MODELO BARBEARIA)
+       ============================================================ */
+    footer {
+      padding: 30px 8%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    footer p {
+      margin: 0;
+      color: #b0b0b8;
+    }
+
+    footer .credit-line {
+      font-size: 0.9rem;
+      color: #b0b0b8;
+    }
+
+    footer .credit-line strong {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    footer a.email-link {
+      color: #b0b0b8;
+      text-decoration: underline;
+      transition: color 0.3s;
+    }
+
+    footer a.email-link:hover {
+      color: #fff;
+    }
+
+    /* RESPONSIVIDADE DA GALERIA */
+    @media (max-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <a href="#" class="logo">PULSE<span>.</span></a>
+    <nav>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#galeria">Estrutura</a>
+      <a href="#planos">Planos</a>
+      <a href="#agendar">Agendar</a>
+    </nav>
+    <a href="#agendar" class="btn-primary" style="width: auto;">Aula Experimental</a>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle hero-el">High Performance Club</p>
+      <h1 class="hero-title hero-el">Sua melhor versão começa no primeiro treino.</h1>
+      <p class="hero-desc hero-el">Estrutura de padrão internacional, equipamentos de alta precisão e metodologia focada
+        em resultados reais.</p>
+      <div class="hero-cta hero-el">
+        <a href="#agendar" class="btn-primary">Garantir Aula Experimental</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALIDADES -->
+  <section id="modalidades">
+    <div class="section-header reveal">
+      <h2 class="section-title">Nossas Modalidades</h2>
+      <p class="section-desc">Treinos projetados para potencializar sua performance física e mental.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal" data-delay="0">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop"
+            alt="Musculação" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Musculação High-Tech</h3>
+          <p class="card-text">Equipamentos de biomecânica avançada para recrutamento muscular otimizado e máximo ganho
+            de força.</p>
+        </div>
+      </div>
+
+      <div class="card reveal" data-delay="100">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop"
+            alt="Cross Performance" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cross Performance</h3>
+          <p class="card-text">Treinamento funcional e calistenia de alta intensidade para condicionamento físico
+            extremo.</p>
+        </div>
+      </div>
+
+      <div class="card reveal" data-delay="200">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop"
+            alt="Yoga & Pilates" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Yoga & Pilates</h3>
+          <p class="card-text">Práticas focadas em controle de respiração, flexibilidade, fortalecimento do core e
+            equilíbrio corporal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA DE FOTOS DIVERSIFICADA (8 FOTOS DIVERSIFICADAS) -->
+  <section id="galeria">
+    <div class="section-header reveal">
+      <h2 class="section-title">Nossa Estrutura</h2>
+      <p class="section-desc">Ambiente preparado para quem busca excelência e disciplina.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- 1. Pesos / Halteres -->
+      <div class="gallery-item reveal" data-delay="0">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop"
+          alt="Área de Halteres" />
+        <div class="gallery-overlay"><span>Área Livre de Pesos</span></div>
+      </div>
+
+      <!-- 2. Yoga / Mat Pilates -->
+      <div class="gallery-item reveal" data-delay="100">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=800&auto=format&fit=crop"
+          alt="Studio Yoga" />
+        <div class="gallery-overlay"><span>Studio Yoga & Flow</span></div>
+      </div>
+
+      <!-- 3. Levantamento de Peso (LPO / Atleta) -->
+      <div class="gallery-item reveal" data-delay="200">
+        <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=800&auto=format&fit=crop"
+          alt="Levantamento Olímpico" />
+        <div class="gallery-overlay"><span>LPO & Levantamento de Pesos</span></div>
+      </div>
+
+      <!-- 4. Cardio & Esteiras Modernas -->
+      <div class="gallery-item reveal" data-delay="300">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=800&auto=format&fit=crop"
+          alt="Cardio Zone" />
+        <div class="gallery-overlay"><span>Cardio & Performance</span></div>
+      </div>
+
+      <!-- 5. Agachamento / Treino de Pernas -->
+      <div class="gallery-item reveal" data-delay="0">
+        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=800&auto=format&fit=crop"
+          alt="Agachamento Peso Livre" />
+        <div class="gallery-overlay"><span>Treino de Força & Pernas</span></div>
+      </div>
+
+      <!-- 6. Arena CrossFit / Argolas -->
+      <div class="gallery-item reveal" data-delay="100">
+        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop"
+          alt="Arena Cross" />
+        <div class="gallery-overlay"><span>Arena CrossFit & Argolas</span></div>
+      </div>
+
+      <!-- 7. Vestiários / Locker Room -->
+      <div class="gallery-item reveal" data-delay="200">
+        <img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?q=80&w=800&auto=format&fit=crop"
+          alt="Vestiários Premium" />
+        <div class="gallery-overlay"><span>Vestiários & Lockers</span></div>
+      </div>
+
+      <!-- 8. Lounge & Convivência -->
+      <div class="gallery-item reveal" data-delay="300">
+        <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=800&auto=format&fit=crop"
+          alt="Espaço Lounge" />
+        <div class="gallery-overlay"><span>Lounge & Shake Bar</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section id="planos">
+    <div class="section-header reveal">
+      <h2 class="section-title">Escolha Seu Plano</h2>
+      <p class="section-desc">Acesso flexível para atender suas metas e rotina de treino.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="plan-card reveal" data-delay="0">
+        <div>
+          <h3 class="plan-name">Apenas Academia</h3>
+          <p class="plan-desc">Focado em musculação pura, área livre de pesos e cardio.</p>
+          <div class="plan-price">R$ 59<span>,90/mês</span></div>
+          <ul class="plan-features">
+            <li>Acesso ilimitado à Musculação</li>
+            <li>Área de Cardio completa</li>
+            <li>Avaliação física trimestral</li>
+            <li>Armário individual</li>
+          </ul>
+        </div>
+        <a href="#agendar" class="btn-primary">Matricular-se</a>
+      </div>
+
+      <div class="plan-card featured reveal" data-delay="100">
+        <span class="plan-badge">Mais Popular</span>
+        <div>
+          <h3 class="plan-name">Plano Premium</h3>
+          <p class="plan-desc">A experiência completa. Musculação, CrossFit e Yoga ilimitados.</p>
+          <div class="plan-price">R$ 89<span>,90/mês</span></div>
+          <ul class="plan-features">
+            <li>Acesso Ilimitado a TUDO</li>
+            <li>Aulas de Yoga e Pilates inclusas</li>
+            <li>Acompanhamento Nutricional</li>
+            <li>Direito a 2 convidados por mês</li>
+          </ul>
+        </div>
+        <a href="#agendar" class="btn-primary">Garantir Plano Premium</a>
+      </div>
+
+      <div class="plan-card reveal" data-delay="200">
+        <div>
+          <h3 class="plan-name">Apenas CrossFit</h3>
+          <p class="plan-desc">Para quem busca alta intensidade, calistenia e treinos em comunidade.</p>
+          <div class="plan-price">R$ 69<span>,90/mês</span></div>
+          <ul class="plan-features">
+            <li>Acesso ilimitado às aulas de CrossFit</li>
+            <li>Treinadores certificados</li>
+            <li>Workouts diários (WODs)</li>
+            <li>Uso do app de acompanhamento</li>
+          </ul>
+        </div>
+        <a href="#agendar" class="btn-primary">Matricular-se</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO & AGENDAMENTO -->
+  <section id="agendar" class="contact-section">
+    <div class="contact-container reveal">
+      <div>
+        <p
+          style="color: var(--accent-color); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 8px;">
+          Planeje Sua Visita</p>
+        <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 16px;">Agende Seu Horário</h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">Recomendamos realizar o agendamento da sua aula
+          experimental com antecedência para garantirmos o seu atendimento VIP.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 12px; font-weight: 600;">
+            <span style="color: var(--accent-color);">📍</span> Av. Principal, 1000 — Centro High Performance
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; font-weight: 600;">
+            <span style="color: var(--accent-color);">📞</span> (11) 99999-8888
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; font-weight: 600;">
+            <span style="color: var(--accent-color);">⏰</span> Segunda a Sexta: 05h às 23h | Sáb e Dom: 08h às 16h
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-box">
+        <h3 style="font-size: 1.3rem; margin-bottom: 18px; text-align: center;">Preencha para Agendar</h3>
+
+        <form id="whatsappForm" onsubmit="sendWhatsApp(event)">
+          <div class="form-group">
+            <label for="nome">Seu Nome</label>
+            <input type="text" id="nome" placeholder="Ex: Thiago Gro" required>
+          </div>
+
+          <div class="form-group">
+            <label for="modalidade">Modalidade / Interesse</label>
+            <select id="modalidade" required>
+              <option value="Plano Premium (R$ 89,90)">Plano Premium (Completo)</option>
+              <option value="Musculação (R$ 59,90)">Apenas Musculação</option>
+              <option value="CrossFit (R$ 69,90)">Apenas CrossFit</option>
+              <option value="Yoga & Pilates">Yoga & Pilates</option>
+              <option value="Aula Experimental Grátis">Aula Experimental Grátis</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="display: flex; gap: 12px;">
+            <div style="flex: 1;">
+              <label for="data">Dia Desejado</label>
+              <input type="date" id="data" required>
+            </div>
+            <div style="flex: 1;">
+              <label for="horario">Horário</label>
+              <input type="time" id="horario" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="margin-top: 10px;">
+            Confirmar Agendamento no WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (CRÉDITOS BARBEARIA) -->
+  <footer>
+    <p>© 2026 PULSE High Performance. Todos os direitos reservados.</p>
+    <div class="credit-line">
+      Website por <strong>NSG Agency - Thiago Gro</strong> | Contato: <a href="mailto:AgencyNSG@gmail.com"
+        class="email-link">AgencyNSG@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Header Scroll Glassmorphism
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // Scroll Reveal Observer
+    const observerOptions = { root: null, threshold: 0.12, rootMargin: "0px" };
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const delay = el.getAttribute('data-delay') || 0;
+          setTimeout(() => { el.classList.add('active'); }, delay);
+          observer.unobserve(el);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => { revealObserver.observe(el); });
+
+    // Envio do Agendamento WhatsApp
+    function sendWhatsApp(event) {
+      event.preventDefault();
+
+      const phone = "5511999998888";
+
+      const nome = document.getElementById('nome').value;
+      const modalidade = document.getElementById('modalidade').value;
+      const data = document.getElementById('data').value;
+      const horario = document.getElementById('horario').value;
+
+      const dataFormatada = data.split('-').reverse().join('/');
+
+      const text = `Olá! Gostaria de agendar uma visita/aula experimental.%0A%0A` +
+        `*Nome:* ${encodeURIComponent(nome)}%0A` +
+        `*Interesse/Plano:* ${encodeURIComponent(modalidade)}%0A` +
+        `*Data:* ${dataFormatada}%0A` +
+        `*Horário:* ${horario}`;
+
+      window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+
+</html>
